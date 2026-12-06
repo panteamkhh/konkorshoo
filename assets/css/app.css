@@ -379,3 +379,30 @@ textarea { resize: vertical; min-height: 88px; }
   .detail-opts { grid-template-columns: 1fr; }
   .hero { padding: 40px 0 28px; }
 }
+
+/* ---------- Footer links ---------- */
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.footer-links a {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: var(--navy); font-weight: 600; font-size: 0.85rem;
+}
+.footer-links a:hover { color: var(--orange-ink); }
+.footer-links .ico { color: var(--muted); }
+.footer-links a:hover .ico { color: var(--orange); }
+
+/* ---------- Toast ---------- */
+.toast-stack {
+  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+  z-index: 200; display: flex; flex-direction: column; gap: 10px;
+  width: min(92vw, 420px); pointer-events: none;
+}
+.toast {
+  background: var(--navy); color: #fff; border-radius: 12px;
+  padding: 12px 18px; font-size: 0.88rem; font-weight: 600;
+  box-shadow: var(--shadow-lg); border-right: 4px solid var(--orange);
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.success { border-right-color: var(--ok); }
+.toast.error { border-right-color: var(--bad); }

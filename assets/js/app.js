@@ -30,6 +30,32 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var fa = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
 
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var toastBox = null;
+  function toast(message, type) {
+    if (!toastBox) {
+      toastBox = document.createElement("div");
+      toastBox.className = "toast-stack";
+      document.body.appendChild(toastBox);
+    }
+    var t = document.createElement("div");
+    t.className = "toast " + (type || "info");
+    t.setAttribute("role", "status");
+    t.textContent = message;
+    toastBox.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add("show"); });
+    setTimeout(function () {
+      t.classList.remove("show");
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 250);
+    }, 3600);
+  }
+  window.toast = toast;
+
   /* ---------- Views ---------- */
   var VIEWS = ["home", "wizard", "result", "dashboard", "pricing"];
   function showView(name) {
@@ -300,14 +326,32 @@
   function renderSamples() {
     var box = document.getElementById("sampleList");
     if (!box) return;
-    box.innerHTML = SAMPLES.map(function (x) {
-      var icon = x.type === "play" ? "i-play" : "i-download";
-      var label = x.type === "play" ? "شروع" : "دریافت";
-      return '<div class="row"><div class="r-main"><div class="r-ico"><svg class="ico"><use href="#i-exam"/></svg></div>' +
-        '<div><div class="r-title">' + x.t + '</div><div class="r-sub">' + x.s + "</div></div></div>" +
-        '<button class="btn small navy" onclick="alert(\'در نسخهٔ واقعی این بخش باز می‌شود.\')">' + label +
-        ' <svg class="ico" style="width:15px;height:15px"><use href="#' + icon + '"/></svg></button></div>';
-    }).join("");
+    box.innerHTML = "";
+    SAMPLES.forEach(function (x) {
+      var row = document.createElement("div"); row.className = "row";
+      var main = document.createElement("div"); main.className = "r-main";
+      var ico = document.createElement("div"); ico.className = "r-ico";
+      ico.innerHTML = '<svg class="ico"><use href="#i-exam"/></svg>';
+      var txt = document.createElement("div");
+      var title = document.createElement("div"); title.className = "r-title"; title.textContent = x.t;
+      var sub = document.createElement("div"); sub.className = "r-sub"; sub.textContent = x.s;
+      txt.appendChild(title); txt.appendChild(sub);
+      main.appendChild(ico); main.appendChild(txt);
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn small navy";
+      btn.appendChild(document.createTextNode(x.type === "play" ? "شروع " : "دریافت "));
+      var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("class", "ico");
+      icon.style.width = "15px"; icon.style.height = "15px";
+      icon.innerHTML = '<use href="#' + (x.type === "play" ? "i-play" : "i-download") + '"/>';
+      btn.appendChild(icon);
+      btn.addEventListener("click", function () { toast("در نسخهٔ واقعی این بخش باز می‌شود.", "info"); });
+
+      row.appendChild(main); row.appendChild(btn);
+      box.appendChild(row);
+    });
   }
 
   /* ---------- Dashboard: logs ---------- */
@@ -373,11 +417,11 @@
   /* ---------- Checkout ---------- */
   function startCheckout(planCode, btn) {
     if (!window.db) {
-      alert("این بخش پس از اتصال به بک‌اند فعال می‌شود (حالت دمو).");
+      toast("این بخش پس از اتصال به بک‌اند فعال می‌شود (حالت دمو).", "info");
       return;
     }
     window.db.auth.getUser().then(function (res) {
-      if (!res.data || !res.data.user) { alert("برای خرید ابتدا وارد حساب کاربری شوید."); return; }
+      if (!res.data || !res.data.user) { toast("برای خرید ابتدا وارد حساب کاربری شوید.", "error"); return; }
       var original = btn.innerHTML;
       btn.disabled = true;
       btn.textContent = "در حال انتقال…";
@@ -387,7 +431,7 @@
       }).catch(function () {
         btn.disabled = false;
         btn.innerHTML = original;
-        alert("اتصال به درگاه انجام نشد. لطفاً بعداً تلاش کنید.");
+        toast("اتصال به درگاه انجام نشد. لطفاً بعداً تلاش کنید.", "error");
       });
     });
   }
@@ -397,8 +441,8 @@
 
   /* ---------- Payment result ---------- */
   var payment = new URLSearchParams(location.search).get("payment");
-  if (payment === "success") alert("پرداخت با موفقیت انجام شد. اشتراک شما فعال شد.");
-  else if (payment === "failed") alert("پرداخت ناموفق بود یا لغو شد.");
+  if (payment === "success") toast("پرداخت با موفقیت انجام شد. اشتراک شما فعال شد.", "success");
+  else if (payment === "failed") toast("پرداخت ناموفق بود یا لغو شد.", "error");
 
   /* ---------- Init ---------- */
   buildGrades();

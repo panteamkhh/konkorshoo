@@ -41,6 +41,8 @@
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="i-exam" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13l2 2 3-3"/></symbol>
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4V4Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2 1.5a12 12 0 0 0 5 5L16 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-6-7-2Z"/></symbol>
   </defs>
 </svg>
 
@@ -82,15 +84,37 @@
             <button class="btn ghost" data-view="pricing">مشاهدهٔ پلن‌ها</button>
           </div>
         </div>
-        <div class="countdown-card">
-          <div class="cap"><svg class="ico"><use href="#i-clock"/></svg>زمان باقی‌مانده تا کنکور</div>
-          <div class="countdown-grid">
-            <div><b id="cd-d">--</b><span>روز</span></div>
-            <div><b id="cd-h">--</b><span>ساعت</span></div>
-            <div><b id="cd-m">--</b><span>دقیقه</span></div>
-            <div><b id="cd-s">--</b><span>ثانیه</span></div>
+        <div data-show="school">
+          <div class="countdown-card">
+            <div class="cap"><svg class="ico"><use href="#i-clock"/></svg>زمان باقی‌مانده تا کنکور</div>
+            <div class="countdown-grid">
+              <div><b id="cd-d">--</b><span>روز</span></div>
+              <div><b id="cd-h">--</b><span>ساعت</span></div>
+              <div><b id="cd-m">--</b><span>دقیقه</span></div>
+              <div><b id="cd-s">--</b><span>ثانیه</span></div>
+            </div>
+            <div class="goal"><svg class="ico"><use href="#i-target"/></svg>هر روز یک قدم کوچک، نزدیک‌ترت می‌کند.</div>
           </div>
-          <div class="goal"><svg class="ico"><use href="#i-target"/></svg>هر روز یک قدم کوچک، نزدیک‌ترت می‌کند.</div>
+        </div>
+        <div data-show="university" hidden>
+          <div class="term-card">
+            <div class="term-head">
+              <span class="term-badge"><svg class="ico" style="width:15px;height:15px"><use href="#i-calendar"/></svg>نیمسال جاری</span>
+              <span class="term-week">هفتهٔ ۶ از ۱۶</span>
+            </div>
+            <div class="term-ring">
+              <div class="ring"><span>۳۸٪</span></div>
+              <div class="info">
+                <h3>برنامهٔ ترم آماده است</h3>
+                <p>واحدها، پروژه‌ها و امتحان‌ها بر اساس هدف و سبک مطالعه‌ات چیده شده‌اند.</p>
+              </div>
+            </div>
+            <div class="term-chips">
+              <span><svg class="ico" style="width:15px;height:15px"><use href="#i-book"/></svg>۱۸ واحد</span>
+              <span><svg class="ico" style="width:15px;height:15px"><use href="#i-exam"/></svg>۳ پروژه</span>
+              <span><svg class="ico" style="width:15px;height:15px"><use href="#i-target"/></svg>میان‌ترم: ۲ هفته</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -404,6 +428,10 @@
     <div class="brand" style="font-size:1rem">
       <span class="mark" style="width:30px;height:30px"><svg class="ico" style="width:18px;height:18px"><use href="#i-book"/></svg></span>
       <span>کنکور شو</span>
+    </div>
+    <div class="footer-links">
+      <a href="tel:09035272709"><svg class="ico" style="width:17px;height:17px"><use href="#i-phone"/></svg>مشاوره: ۰۹۰۳۵۲۷۲۷۰۹</a>
+      <a href="https://t.me/konkorshoo" target="_blank" rel="noopener"><svg class="ico" style="width:17px;height:17px"><use href="#i-send"/></svg>کانال تلگرام</a>
     </div>
     <span>ساخته‌شده برای دانش‌آموزان و دانشجویان</span>
   </div>
