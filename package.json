@@ -1,0 +1,12 @@
+{
+  "name": "konkorshoo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Konkorshoo — personalized study planner (static frontend + PostgreSQL backend foundation)",
+  "scripts": {
+    "test:db": "node supabase/tests/schema.test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.17"
+  }
+}

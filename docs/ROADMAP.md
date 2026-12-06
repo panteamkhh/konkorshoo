@@ -8,7 +8,7 @@
 |---|---|
 | 1. Audit | ✅ Done — `docs/AUDIT.md` |
 | 2. Architecture / ERD / API | ✅ Done — `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/API.md` |
-| 3. Database + Auth | ⏳ Next |
+| 3. Database + Auth | 🟡 DB done (migrations + seed + RLS verified); Auth pending |
 | 4. Profiles + academic data | ⏳ |
 | 5. Subscriptions + ZarinPal | ⏳ |
 | 6. Telegram | ⏳ |
@@ -28,6 +28,8 @@
 Until #2 exists, payment/Telegram code can be written but **cannot be integration-tested**, and I will not mark them "working".
 
 ## Phase 3 — Database + Auth
+
+> **Database: DONE and tested.** Migrations in `supabase/migrations/` (core, billing, messaging/admin, RLS) + `supabase/seed.sql`. Verified with `npm run test:db` (applies all migrations to an in-process PostgreSQL via PGlite and asserts constraints, FKs, uniqueness, and RLS isolation — 14/14 checks pass). **Auth (OTP) is not yet implemented** and needs a Postgres/runtime to test.
 
 - Convert `supabase/schema.sql` into versioned migrations covering the full ERD (`DATABASE.md`).
 - Seed `subscription_plans` and `subjects` (idempotent).
