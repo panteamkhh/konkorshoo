@@ -29,7 +29,7 @@ Until #2 exists, payment/Telegram code can be written but **cannot be integratio
 
 ## Phase 3 — Database + Auth
 
-> **Database: DONE and tested.** Migrations in `supabase/migrations/` (core, billing, messaging/admin, RLS) + `supabase/seed.sql`. Verified with `npm run test:db` (applies all migrations to an in-process PostgreSQL via PGlite and asserts constraints, FKs, uniqueness, and RLS isolation — 14/14 checks pass). **Auth (OTP) is not yet implemented** and needs a Postgres/runtime to test.
+> **Database: DONE and tested.** Migrations in `supabase/migrations/` (core, billing, messaging/admin, RLS, OTP functions) + `supabase/seed.sql`. Verified with `npm run test:db` (applies all migrations to an in-process PostgreSQL via PGlite; 22/22 checks pass) covering constraints, FKs, uniqueness, RLS isolation, OTP rate-limiting, single-use, attempt lockout, and expiry. **Remaining auth work:** HTTP endpoints + token issuance + code hashing in the app runtime (blocked on backend host/credentials).
 
 - Convert `supabase/schema.sql` into versioned migrations covering the full ERD (`DATABASE.md`).
 - Seed `subscription_plans` and `subjects` (idempotent).

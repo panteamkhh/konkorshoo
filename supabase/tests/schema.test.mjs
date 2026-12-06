@@ -16,7 +16,7 @@ async function anti(label, fn) {
   catch { ok(label); }
 }
 
-for (const f of ["0001_core.sql", "0002_billing.sql", "0003_messaging_admin.sql", "0004_rls.sql"]) {
+for (const f of ["0001_core.sql", "0002_billing.sql", "0003_messaging_admin.sql", "0004_rls.sql", "0005_otp_functions.sql"]) {
   await db.exec(fs.readFileSync(path.join(MIG, f), "utf8"));
   console.log("applied " + f);
 }
@@ -56,7 +56,7 @@ await anti("duplicate idempotency_key rejected", () =>
 await anti("subscription ends_at before starts_at rejected", () =>
   db.query("insert into subscriptions(student_id, plan_code, status, starts_at, ends_at) values ($1,'student','active', now(), now()-interval '1 day')", [p1]));
 
-// RLS is bypassed by superusers; test as a non-superuser role with granted privileges.
+// RLS is bypassed by superusers; test as a non-superuser role.
 await db.exec("create role app_role;");
 await db.exec("grant usage on schema public to app_role;");
 await db.exec("grant select, insert, update, delete on all tables in schema public to app_role;");
@@ -70,7 +70,45 @@ if (s2.rows[0].c === 1) ok("RLS: user2 sees only own profile"); else bad("RLS us
 await db.query("select set_config('app.user_id', $1, false)", [u1]);
 await anti("RLS: cross-user profile insert blocked", () =>
   db.query("insert into student_profiles(user_id, full_name, kind) values ($1,'intruder','school')", [u3]));
+
+const otpId = (await db.query("select otp_request('+989120000010','hash-abc','login',null) as id")).rows[0].id;
+if (otpId) ok("otp_request RPC callable by app role"); else bad("otp_request failed");
+await anti("direct otp_codes insert blocked by RLS", () =>
+  db.query("insert into otp_codes(phone, code_hash, expires_at) values ('+989120000010','x', now()+interval '2 min')"));
+await anti("otp_lookup not executable by app role", () =>
+  db.query("select * from otp_lookup('+989120000010','login')"));
 await db.exec("reset role;");
+
+// OTP logic (as owner)
+const rl = "+989120000020";
+await db.query("select otp_request($1,'h','login',null)", [rl]);
+await db.query("select otp_request($1,'h','login',null)", [rl]);
+await db.query("select otp_request($1,'h','login',null)", [rl]);
+await anti("OTP rate limit: 4th request in 60s rejected", () => db.query("select otp_request($1,'h','login',null)", [rl]));
+
+const phConsume = "+989120000021";
+const idC = (await db.query("select otp_request($1,'h2','login',null) as id", [phConsume])).rows[0].id;
+await db.query("select otp_consume($1)", [idC]);
+let look = await db.query("select * from otp_lookup($1,'login')", [phConsume]);
+if (look.rows.length === 0) ok("OTP single-use: cannot reuse after consume"); else bad("OTP reuse allowed");
+
+const phLock = "+989120000022";
+const idL = (await db.query("select otp_request($1,'h3','login',null) as id", [phLock])).rows[0].id;
+for (let i = 0; i < 5; i++) await db.query("select otp_mark_attempt($1)", [idL]);
+look = await db.query("select * from otp_lookup($1,'login')", [phLock]);
+if (look.rows.length === 0) ok("OTP locked after 5 failed attempts"); else bad("OTP not locked");
+
+const phExp = "+989120000023";
+await db.query("select otp_request($1,'h4','login',null)", [phExp]);
+await db.query("update otp_codes set expires_at = now() - interval '1 min' where phone=$1 and consumed_at is null", [phExp]);
+look = await db.query("select * from otp_lookup($1,'login')", [phExp]);
+if (look.rows.length === 1 && look.rows[0].expired === true) ok("expired OTP flagged"); else bad("expired flag wrong");
+
+const phInv = "+989120000024";
+await db.query("select otp_request($1,'a','login',null)", [phInv]);
+await db.query("select otp_request($1,'b','login',null)", [phInv]);
+const act = await db.query("select count(*)::int c from otp_codes where phone=$1 and consumed_at is null", [phInv]);
+if (act.rows[0].c === 1) ok("new OTP invalidates previous active code"); else bad("active codes: " + act.rows[0].c);
 
 console.log(failed === 0 ? "\nALL CHECKS PASSED" : "\n" + failed + " CHECK(S) FAILED");
 process.exit(failed === 0 ? 0 : 1);
