@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>همراه کنکور | دمو</title>
+<style>
+  :root{
+    --bg:#0f1220; --card:#181c30; --card2:#1f2440; --txt:#eef1ff; --muted:#9aa3c7;
+    --pri:#6c5ce7; --pri2:#a29bfe; --ok:#00b894; --warn:#fdcb6e; --bad:#e17055;
+    --radius:16px;
+  }
+  [data-theme="calm"]{ --pri:#00b894; --pri2:#55efc4; --bg:#0d1b17; --card:#12241e; --card2:#173028; }
+  [data-theme="energy"]{ --pri:#e17055; --pri2:#fab1a0; --bg:#1c1210; --card:#281814; --card2:#332019; }
+  [data-theme="focus"]{ --pri:#0984e3; --pri2:#74b9ff; --bg:#0b1220; --card:#121a2c; --card2:#182338; }
+
+  *{box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI", Tahoma, sans-serif;}
+  body{background:var(--bg); color:var(--txt); min-height:100vh;}
+  .wrap{max-width:960px; margin:0 auto; padding:24px 16px 80px;}
+  header{display:flex; justify-content:space-between; align-items:center; padding:12px 0 28px;}
+  .logo{font-size:1.3rem; font-weight:800; color:var(--pri2);}
+  .badge{background:var(--card); border:1px solid #ffffff14; padding:6px 14px; border-radius:99px; color:var(--muted); font-size:.8rem;}
+
+  .hero{text-align:center; padding:40px 20px;}
+  .hero h1{font-size:2rem; line-height:1.6; margin-bottom:12px;}
+  .hero p{color:var(--muted); max-width:560px; margin:0 auto 28px; line-height:2;}
+  .btn{background:var(--pri); color:#fff; border:none; padding:14px 36px; border-radius:var(--radius); font-size:1rem; font-weight:700; cursor:pointer; transition:.2s;}
+  .btn:hover{transform:translateY(-2px); filter:brightness(1.1);}
+  .btn.ghost{background:transparent; border:1px solid #ffffff22; color:var(--txt);}
+  .btn.small{padding:8px 18px; font-size:.85rem;}
+
+  .card{background:var(--card); border:1px solid #ffffff10; border-radius:var(--radius); padding:24px; margin-bottom:16px;}
+  .steps{display:flex; gap:8px; margin-bottom:24px; flex-wrap:wrap;}
+  .step{flex:1; min-width:90px; text-align:center; font-size:.75rem; color:var(--muted); padding:8px 4px; border-radius:10px; background:var(--card); border:1px solid #ffffff10;}
+  .step.active{background:var(--pri); color:#fff; border-color:transparent;}
+  .step.done{color:var(--pri2); border-color:var(--pri2);}
+
+  label{display:block; margin:14px 0 6px; color:var(--muted); font-size:.85rem;}
+  select,input[type=number],input[type=text]{width:100%; background:var(--card2); border:1px solid #ffffff18; color:var(--txt); padding:12px; border-radius:12px; font-size:.95rem; outline:none;}
+  select:focus,input:focus{border-color:var(--pri);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+
+  .sub-row{display:grid; grid-template-columns:1.4fr 1fr; gap:10px; align-items:center; margin-bottom:8px;}
+  .opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px;}
+  .opt{background:var(--card2); border:2px solid transparent; border-radius:12px; padding:14px; text-align:center; cursor:pointer; transition:.15s;}
+  .opt.sel{border-color:var(--pri); background:var(--card);}
+  .opt b{display:block; margin-bottom:4px;}
+  .opt span{font-size:.75rem; color:var(--muted);}
+
+  .q{margin-bottom:20px;}
+  .q p{margin-bottom:10px; font-weight:600;}
+  .radio{display:block; background:var(--card2); padding:12px 16px; border-radius:12px; margin-bottom:8px; cursor:pointer; border:1px solid transparent;}
+  .radio:has(input:checked){border-color:var(--pri);}
+  .radio input{margin-left:8px;}
+
+  table{width:100%; border-collapse:collapse; font-size:.85rem;}
+  th,td{padding:10px 8px; text-align:center; border-bottom:1px solid #ffffff10;}
+  th{color:var(--pri2); font-size:.78rem;}
+  td.day{font-weight:700; color:var(--txt); background:var(--card2); border-radius:8px;}
+
+  .cat-box{text-align:center; padding:30px;}
+  .cat-box .emoji{font-size:3rem;}
+  .cat-box h2{color:var(--pri2); margin:12px 0;}
+  .cat-box p{color:var(--muted); line-height:2;}
+
+  .tag{display:inline-block; background:var(--card2); border-radius:99px; padding:6px 14px; font-size:.78rem; margin:4px; color:var(--pri2); border:1px solid #ffffff12;}
+  .bar{height:10px; background:var(--card2); border-radius:99px; overflow:hidden; margin-top:6px;}
+  .bar>div{height:100%; background:var(--pri); border-radius:99px;}
+  .goal-row{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #ffffff10; font-size:.9rem;}
+  .hide{display:none;}
+  .nav{display:flex; gap:10px; justify-content:space-between; margin-top:20px;}
+  .swatches{display:flex; gap:10px; margin:10px 0;}
+  .sw{width:44px; height:44px; border-radius:12px; cursor:pointer; border:3px solid transparent;}
+  .sw.sel{border-color:#fff;}
+</style>
+</head>
+<body data-theme="focus">
+<div class="wrap">
+
+  <header>
+    <div class="logo">📚 همراه کنکور</div>
+    <div class="badge">نسخه دمو</div>
+  </header>
+
+  <!-- ═══ صفحه اصلی ═══ -->
+  <section id="page-home" class="hero">
+    <h1>برنامه‌ریزی شخصی‌سازی‌شده برای کنکور 🎯</h1>
+    <p>ریزنمراتت رو وارد کن، دسته‌بندی و هدف‌گذاری می‌شوی، تم و سطح جزئیات برنامه‌ات را انتخاب می‌کنی و هر هفته برنامه، نمونه‌سوال و گزارش عملکرد می‌گیری.</p>
+    <button class="btn" onclick="startWizard()">شروع کنم! ✨</button>
+    <div style="margin-top:32px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <span class="tag">🧠 شخصیت‌شناسی</span>
+      <span class="tag">📊 تحلیل ریزنمرات</span>
+      <span class="tag">🗓 برنامه هفتگی</span>
+      <span class="tag">📝 نمونه‌سوال</span>
+      <span class="tag">📈 گزارش عملکرد</span>
+    </div>
+  </section>
+
+  <!-- ═══ ویزارد ═══ -->
+  <section id="page-wiz" class="hide">
+    <div class="steps">
+      <div class="step" data-s="1">۱. مشخصات</div>
+      <div class="step" data-s="2">۲. ریزنمرات</div>
+      <div class="step" data-s="3">۳. شخصیت‌شناسی</div>
+      <div class="step" data-s="4">۴. تم برنامه</div>
+      <div class="step" data-s="5">۵. کلاس و امتحان</div>
+      <div class="step" data-s="6">۶. نتیجه</div>
+    </div>
+
+    <!-- مرحله 1 -->
+    <div class="card step-page" data-page="1">
+      <h2>سلام! خودت رو معرفی کن 👋</h2>
+      <div class="grid2">
+        <div><label>نام</label><input type="text" id="f-name" placeholder="مثلاً علی"></div>
+        <div><label>پایه تحصیلی</label>
+          <select id="f-grade">
+            <option value="10">دهم</option><option value="11">یازدهم</option><option value="12">دوازدهم</option>
+          </select>
+        </div>
+        <div><label>رشته</label>
+          <select id="f-major"><option value="riazi">ریاضی‌فیزیک</option><option value="tajrobi">تجربی</option><option value="ensani">انسانی</option></select>
+        </div>
+        <div><label>معدل کل تقریبی</label><input type="number" id="f-avg" min="0" max="20" value="16"></div>
+      </div>
+      <div><label>هدف کنکور</label>
+        <select id="f-goal">
+          <option>پزشکی</option><option>مهندسی کامپیوتر</option><option>برق / مکانیک</option><option>دندانپزشکی</option><option>هنوز مطمئن نیستم</option>
+        </select>
+      </div>
+      <div><label>ساعت مطالعه‌ای که می‌تونی روزانه بسازی</label>
+        <select id="f-hours"><option>2 تا 3 ساعت</option><option>4 تا 5 ساعت</option><option>6 ساعت به بالا</option></select>
+      </div>
+    </div>
+
+    <!-- مرحله 2 -->
+    <div class="card step-page hide" data-page="2">
+      <h2>ریزنمراتت رو وارد کن 📊</h2>
+      <p style="color:var(--muted); font-size:.85rem; margin:8px 0 16px;">بر اساس این نمرات، دروس ضعیف و قوی‌ات مشخص می‌شه.</p>
+      <div id="sub-inputs"></div>
+    </div>
+
+    <!-- مرحله 3 -->
+    <div class="card step-page hide" data-page="3">
+      <h2>چند سوال شخصیت‌شناسی 🧠</h2>
+      <div class="q"><p>۱. وقتی یه برنامه می‌چینی، چطور عمل می‌کنی؟</p>
+        <label class="radio"><input type="radio" name="q1" value="a">دقیقه‌به‌دقیقه برنامه دارم و بهش پایبندم</label>
+        <label class="radio"><input type="radio" name="q1" value="b">کلی می‌چینم، جزئیات رو حین کار مشخص می‌کنم</label>
+        <label class="radio"><input type="radio" name="q1" value="c">اصلاً برنامه ندارم، هرچی شد</label></div>
+      <div class="q"><p>۲. روحیه‌ات رو کدوم کلمه بهتر توصیف می‌کنه؟</p>
+        <label class="radio"><input type="radio" name="q2" value="a">آرام و منظم</label>
+        <label class="radio"><input type="radio" name="q2" value="b">پرجوش و رقابتی</label>
+        <label class="radio"><input type="radio" name="q2" value="c">سریع خسته می‌شم، نیاز به تنوع دارم</label></div>
+      <div class="q"><p>۳. بزرگ‌ترین مشکل مطالعتی‌ات چیه؟</p>
+        <label class="radio"><input type="radio" name="q3" value="a">شروع سخته (تعویق)</label>
+        <label class="radio"><input type="radio" name="q3" value="b">پشت سر هم ادامه دادن سخته</label>
+        <label class="radio"><input type="radio" name="q3" value="c">زمان کم میارم</label></div>
+      <div class="q"><p>۴. هدفت رو با چی توصیف می‌کنی؟</p>
+        <label class="radio"><input type="radio" name="q4" value="a">هدف مشخصه و جدی گیرشم</label>
+        <label class="radio"><input type="radio" name="q4" value="b">هدف دارم ولی انگیزه‌ام نوسان داره</label>
+        <label class="radio"><input type="radio" name="q4" value="c">هنوز قطعی نیست</label></div>
+    </div>
+
+    <!-- مرحله 4 -->
+    <div class="card step-page hide" data-page="4">
+      <h2>برنامه‌ات رو شخصی‌سازی کن 🎨</h2>
+      <label>تم ظاهری سایت و برنامه</label>
+      <div class="swatches">
+        <div class="sw" data-t="focus" style="background:linear-gradient(135deg,#0984e3,#74b9ff)"></div>
+        <div class="sw" data-t="calm" style="background:linear-gradient(135deg,#00b894,#55efc4)"></div>
+        <div class="sw" data-t="energy" style="background:linear-gradient(135deg,#e17055,#fab1a0)"></div>
+      </div>
+      <label>سطح جزئیات برنامه هفتگی</label>
+      <div class="opts" id="detail-opts">
+        <div class="opt sel" data-d="کم"><b>خلاصه</b><span>فقط موضوع هر روز</span></div>
+        <div class="opt" data-d="متوسط"><b>متوسط</b><span>موضوع + ساعت مطالعه</span></div>
+        <div class="opt" data-d="زیاد"><b>ریز دقیقه‌ای</b><span>هر تایم‌بلاک جدا</span></div>
+      </div>
+    </div>
+
+    <!-- مرحله 5 -->
+    <div class="card step-page hide" data-page="5">
+      <h2>کلاس‌ها و امتحانات 🗓</h2>
+      <label>کلاس‌های بیرون (با کاما جدا کن)</label>
+      <input type="text" id="f-classes" placeholder="مثلاً: ریاضی کونکور دوشنبه، زیست آموزشگاه چهارشنبه">
+      <label>امتحان‌های نزدیک مدرسه</label>
+      <input type="text" id="f-exams" placeholder="مثلاً: امتحان فیزیک جمعه">
+    </div>
+
+    <!-- مرحله 6 -->
+    <div id="page-result" class="hide">
+      <div class="card cat-box">
+        <div class="emoji" id="r-emoji">🎯</div>
+        <h2 id="r-cat"></h2>
+        <p id="r-desc"></p>
+        <div id="r-tags" style="margin-top:14px;"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px;">🗓 برنامه هفتگی پیشنهادی <span class="badge" id="r-detail"></span></h3>
+        <div style="overflow-x:auto;"><table id="r-table"></table></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px;">🎯 هدف‌های هفته</h3>
+        <div id="r-goals"></div>
+      </div>
+      <div class="nav">
+        <button class="btn ghost" onclick="restart()">از اول</button>
+        <button class="btn" onclick="showDash()">بریم به داشبورد 🚀</button>
+      </div>
+    </div>
+
+    <div class="nav" id="wiz-nav">
+      <button class="btn ghost" onclick="prevStep()" id="btn-prev">قبلی</button>
+      <button class="btn" onclick="nextStep()" id="btn-next">بعدی</button>
+    </div>
+  </section>
+
+  <!-- ═══ داشبورد ═══ -->
+  <section id="page-dash" class="hide">
+    <div class="card">
+      <h2>📊 داشبورد عملکرد <span class="badge" id="dash-name"></span></h2>
+      <div class="goal-row"><span>پایبندی به برنامه هفته</span><b>۷۸٪</b></div><div class="bar"><div style="width:78%"></div></div>
+      <div class="goal-row"><span>تست‌های حل‌شده</span><b>۲۴۰ / ۳۰۰</b></div><div class="bar"><div style="width:80%"></div></div>
+      <div class="goal-row"><span>پیشرفت نسبت به هفته قبل</span><b style="color:var(--ok)">+۱۲٪</b></div><div class="bar"><div style="width:62%"></div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px;">📝 نمونه‌سوال این هفته</h3>
+      <div class="goal-row"><span>تست ریاضی — تابع (۲۰ سوال)</span><button class="btn small" onclick="alert('در نسخه واقعی، PDF باز می‌شود 📄')">دریافت</button></div>
+      <div class="goal-row"><span>تست شیمی — استوکیومتری (۱۵ سوال)</span><button class="btn small" onclick="alert('در نسخه واقعی، PDF باز می‌شود 📄')">دریافت</button></div>
+      <div class="goal-row"><span>آزمون ارزیابی هدف هفته (۴۵ دقیقه)</span><button class="btn small" onclick="alert('در نسخه واقعی، آزمون آنلاین شروع می‌شود ✅')">شروع آزمون</button></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:14px;">✅ ثبت عملکرد امروز</h3>
+      <div class="goal-row"><span>مطالعه امروز رو ثبت کردم</span><button class="btn small" onclick="this.textContent='ثبت شد ✓'; this.style.background='var(--ok)'">ثبت</button></div>
+      <div class="goal-row"><span>گزارش هفتگی مشاور</span><button class="btn small" onclick="alert('💬 در نسخه واقعی: پیام مشاور + تحلیل AI')">مشاهده</button></div>
+    </div>
+    <div class="nav"><button class="btn ghost" onclick="restart()">شروع مجدد دمو</button></div>
+  </section>
+</div>
+
+<script>
+const S={name:"",grade:"10",major:"riazi",grades:{},theme:"focus",detail:"کم"};
+const SUBS={riazi:["حسابان","هندسه","آمار","فیزیک","شیمی","ادبیات","عربی","زبان"],
+            tajrobi:["ریاضی","زیست","فیزیک","شیمی","زمین‌شناسی","ادبیات","عربی","زبان"],
+            ensani:["ریاضی","اقتصاد","جامعه‌شناسی","فلسفه","منطق","ادبیات","عربی","زبان"]};
+let step=1;
+
+function startWizard(){document.getElementById("page-home").classList.add("hide");document.getElementById("page-wiz").classList.remove("hide");buildSubs();setStep(1);}
+function restart(){location.reload();}
+
+function buildSubs(){
+  document.getElementById("sub-inputs").innerHTML=SUBS[S.major].map(s=>
+    `<div class="sub-row"><span>${s}</span><input type="number" min="0" max="20" step="0.25" value="${(12+Math.random()*7).toFixed(2)}" data-sub="${s}"></div>`).join("");
+}
+
+function setStep(n){
+  step=n;
+  document.querySelectorAll(".step").forEach(e=>{const s=+e.dataset.s;e.classList.toggle("active",s===n);e.classList.toggle("done",s<n);});
+  document.querySelectorAll(".step-page").forEach(p=>p.classList.toggle("hide",+p.dataset.page!==n));
+  document.getElementById("page-result").classList.add("hide");
+  document.getElementById("wiz-nav").classList.toggle("hide",n===6);
+  document.getElementById("btn-prev").style.visibility=n===1?"hidden":"visible";
+  document.getElementById("btn-next").textContent=n===5?"تحلیل و ساخت برنامه ✨":"بعدی";
+}
+function nextStep(){
+  if(step===1){S.name=document.getElementById("f-name").value||"دانش‌آموز";S.grade=document.getElementById("f-grade").value;
+    S.major=document.getElementById("f-major").value;if(S.major==="ensani"&&document.querySelectorAll("[data-sub]").length!==SUBS.ensani.length)buildSubs();}
+  if(step===2)document.querySelectorAll("[data-sub]").forEach(i=>S.grades[i.dataset.sub]=+i.value||0);
+  if(step===5)buildResult();
+  setStep(Math.min(step+1,6));
+}
+function prevStep(){setStep(Math.max(step-1,1));}
+
+document.querySelectorAll(".sw").forEach(sw=>sw.onclick=()=>{
+  document.querySelectorAll(".sw").forEach(x=>x.classList.remove("sel"));sw.classList.add("sel");
+  S.theme=sw.dataset.t;document.body.dataset.theme=S.theme;});
+document.querySelectorAll("#detail-opts .opt").forEach(o=>o.onclick=()=>{
+  document.querySelectorAll("#detail-opts .opt").forEach(x=>x.classList.remove("sel"));o.classList.add("sel");S.detail=o.dataset.d;});
+
+function categorize(){
+  const g=Object.values(S.grades),avg=g.reduce((a,b)=>a+b,0)/g.length;
+  const weak=Object.entries(S.grades).filter(([k,v])=>v<avg-1.5).map(([k])=>k);
+  const strong=Object.entries(S.grades).filter(([k,v])=>v>avg+1).map(([k])=>k);
+  const a=document.querySelector('input[name="q1"]:checked')?.value||"b";
+  const b=document.querySelector('input[name="q2"]:checked')?.value||"a";
+  const c=document.querySelector('input[name="q3"]:checked')?.value||"a";
+  const d=document.querySelector('input[name="q4"]:checked')?.value||"b";
+  let cat,desc,emoji;
+  if(a==="a"&&d==="a"){cat="معماری‌ساز منظم";desc="تو برنامه‌محور و هدف‌گرایی! فقط به مقاوم‌سازی نقاط ضعف و آمارهای هفتگی نیاز داری.";emoji="🏛";}
+  else if(b==="b"||a==="b"){cat="رقابتی جوشنده";desc="انرژی و رقابت‌پذیری بالایی داری؛ برنامه‌ات با چالش‌های روزانه و مقایسه با رتبه‌های هدف طراحی می‌شه.";emoji="🔥";}
+  else if(c==="a"){cat="شروع‌کننده محتاج موتور";desc="مشکل اصلی‌ات شروعه! برنامه‌ات با تایم‌بلاک‌های کوتاه و تکنیک ۵ دقیقه شروع طراحی شده.";emoji="🚀";}
+  else{cat="کاوشگر در حال یافتن مسیر";desc="اول هدف‌ها رو شفاف می‌کنیم، بعد با برنامه‌های انعطاف‌پذیر پیش می‌ریم.";emoji="🧭";}
+  return{cat,desc,emoji,avg,weak,strong};
+}
+
+function buildResult(){
+  const r=categorize();
+  document.getElementById("r-emoji").textContent=r.emoji;
+  document.getElementById("r-cat").textContent=r.cat;
+  document.getElementById("r-desc").textContent=r.desc;
+  document.getElementById("r-tags").innerHTML=
+    `<span class="tag">معدل: ${r.avg.toFixed(1)}</span>`+
+    r.strong.slice(0,3).map(s=>`<span class="tag">💪 قوی: ${s}</span>`).join("")+
+    r.weak.slice(0,3).map(s=>`<span class="tag">⚠️ ضعف: ${s}</span>`).join("");
+  document.getElementById("r-detail").textContent="سطح جزئیات: "+S.detail;
+
+  const days=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه"];
+  const w=r.weak.concat(r.strong);
+  let html="<tr><th>روز</th>"+(S.detail==="کم"?["موضوع اصلی"]:["صبح","عصر","شب"]).map(h=>`<th>${h}</th>`).join("")+"</tr>";
+  days.forEach((d,i)=>{
+    const s1=w[i%w.length],s2=w[(i+3)%w.length];
+    html+=`<tr><td class="day">${d}</td>`;
+    if(S.detail==="کم")html+=`<td>مطالعه ${s1} + مرور</td></tr>`;
+    else if(S.detail==="متوسط")html+=`<td>${s1} (۲ ساعت)</td><td>${s2} (۱.۵ ساعت)</td><td>تست ${s1}</td></tr>`;
+    else html+=`<td>۱۶-۱۸ ${s1} آموزش<br>۱۸:۳۰-۱۹ مرور</td><td>۲۰-۲۱:۳۰ ${s2} تست<br>۲۱:۳۰-۲۲ اشتباه‌یابی</td><td>۲۲-۲۳ مرور لایتنر</td></tr>`;
+  });
+  document.getElementById("r-table").innerHTML=html;
+
+  document.getElementById("r-goals").innerHTML=r.weak.slice(0,2).concat(r.strong.slice(0,1)).map(s=>
+    `<div class="goal-row"><span>تسلط بر ${s} — ۱۰ تست زمان‌دار</span><span style="color:var(--muted)">⏳ در انتظار ارزیابی</span></div>`).join("");
+}
+
+function showDash(){
+  document.getElementById("page-wiz").classList.add("hide");
+  document.getElementById("page-dash").classList.remove("hide");
+  document.getElementById("dash-name").textContent=S.name+" — پایه "+({10:"دهم",11:"یازدهم",12:"دوازدهم"})[S.grade];
+}
+</script>
+</body>
+</html>
