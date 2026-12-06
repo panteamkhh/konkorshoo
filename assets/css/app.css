@@ -406,3 +406,16 @@ textarea { resize: vertical; min-height: 88px; }
 .toast.show { opacity: 1; transform: translateY(0); }
 .toast.success { border-right-color: var(--ok); }
 .toast.error { border-right-color: var(--bad); }
+
+/* ---------- Brand logo ---------- */
+.brand-logo {
+  width: 40px; height: 40px; border-radius: 12px;
+  object-fit: cover; border: 1px solid var(--line);
+  flex: none; background: #fff;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.3; }
+.brand-name { font-weight: 800; }
+.brand-tag { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+@media (max-width: 600px) {
+  .brand-tag { display: none; }
+}
