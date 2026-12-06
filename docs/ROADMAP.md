@@ -41,6 +41,8 @@ Until #2 exists, payment/Telegram code can be written but **cannot be integratio
 
 ## Phase 4 — Profiles + academic data
 
+> **Shared plan engine: DONE and tested** (`shared/plan-engine.mjs`) — deterministic categorization + weekly-plan generation, 9/9 unit tests via `npm run test:engine`. Remaining work: wire the frontend and the API to this single engine (replace the duplicated client logic and demo numbers).
+
 - Wire wizard (profile, grades, assessment, preferences) to `/me/*` endpoints with save/resume.
 - Persist partial progress so closing the browser does not lose data.
 - Replace `localStorage` grade/log source with server state (keep optimistic UI).
