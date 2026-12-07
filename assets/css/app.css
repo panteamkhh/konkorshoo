@@ -476,3 +476,37 @@ textarea { resize: vertical; min-height: 88px; }
 .voice-wave i { width:3px; background:var(--orange); opacity:.6; border-radius:2px; height:6px; }
 .voice-wave i:nth-child(2){height:12px} .voice-wave i:nth-child(3){height:9px} .voice-wave i:nth-child(4){height:15px} .voice-wave i:nth-child(5){height:8px} .voice-wave i:nth-child(6){height:13px} .voice-wave i:nth-child(7){height:7px} .voice-wave i:nth-child(8){height:11px}
 .voice-time { margin-inline-start:auto; font-size:.78rem; color:var(--muted); font-weight:700; flex:none; }
+
+/* ---------- Pricing trust + FAQ ---------- */
+.pricing-trust { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:30px; }
+.pt-item { display:flex; align-items:center; gap:12px; background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:14px; }
+.pt-item > div { display:flex; flex-direction:column; line-height:1.35; }
+.pt-item b { font-size:.88rem; color:var(--navy); }
+.pt-item span { font-size:.76rem; color:var(--muted); }
+.faq { margin-top:38px; max-width:760px; margin-inline:auto; }
+.faq h2 { font-size:1.3rem; margin-bottom:14px; text-align:center; }
+.faq-item { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
+.faq-item summary { cursor:pointer; font-weight:700; color:var(--navy); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary::after { content:"+"; color:var(--orange); font-weight:800; font-size:1.15rem; }
+.faq-item[open] summary::after { content:"−"; }
+.faq-item p { color:var(--muted); font-size:.86rem; margin-top:10px; line-height:1.9; }
+
+/* ---------- About ---------- */
+.about { display:grid; grid-template-columns:1.2fr 0.8fr; gap:32px; align-items:center; }
+.about .kicker { color:var(--orange-ink); font-weight:800; font-size:.82rem; }
+.about h2 { font-size:1.6rem; margin:6px 0 12px; }
+.about p { color:var(--muted); margin-bottom:8px; max-width:60ch; }
+.about-badges { display:flex; flex-wrap:wrap; gap:10px; }
+
+/* ---------- Footer redesign ---------- */
+.site-footer .footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:30px; align-items:start; }
+.footer-brand p { color:var(--muted); font-size:.85rem; margin-top:10px; max-width:36ch; }
+.footer-col { display:flex; flex-direction:column; gap:9px; }
+.footer-col b { color:var(--navy); font-size:.9rem; }
+.footer-col button, .footer-col a { background:none; border:none; padding:0; font-family:inherit; font-size:.85rem; color:var(--muted); cursor:pointer; display:inline-flex; align-items:center; gap:7px; text-align:right; }
+.footer-col button:hover, .footer-col a:hover { color:var(--navy); }
+.footer-bottom { border-top:1px solid var(--line); margin-top:26px; padding-top:16px; }
+.footer-bottom .wrap { color:var(--muted); font-size:.8rem; }
+
+@media (max-width:760px){ .pricing-trust { grid-template-columns:1fr; } .about { grid-template-columns:1fr; } .site-footer .footer-grid { grid-template-columns:1fr 1fr; } }

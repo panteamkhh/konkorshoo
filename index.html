@@ -133,6 +133,25 @@
         </div>
       </div>
     </section>
+
+    <section class="section bg-soft">
+      <div class="wrap">
+        <div class="about">
+          <div class="about-text">
+            <div class="kicker">معرفی کنکور شو</div>
+            <h2>برنامه‌ای که از نمره‌های تو شروع می‌شود</h2>
+            <p>کنکور شو با ۶ سال تجربهٔ مشاوره و همکاری با مدارس ساخته شده تا جای جدول‌های عمومی، یک برنامهٔ واقعی و اجراشدنی بگیری. نقطهٔ شروع، ریزنمرات و سبک یادگیری خودت است.</p>
+            <p class="muted">هر هفته برنامه‌ات را با عملکرد واقعی‌ات هماهنگ می‌کنیم تا قدم بعدی همیشه روشن باشد.</p>
+          </div>
+          <div class="about-badges">
+            <span class="pill">۶ سال تجربهٔ مشاوره</span>
+            <span class="pill">همکاری با مدارس</span>
+            <span class="pill">مشاور شخصی</span>
+            <span class="pill">تحلیل ریزنمرات</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </section>
 
   <!-- ================= WIZARD ================= -->
@@ -379,9 +398,31 @@
           </div>
         </div>
 
-        <div class="trust">
-          <span><svg class="ico"><use href="#i-shield"/></svg>پرداخت امن با زرین‌پال</span>
-          <span><svg class="ico"><use href="#i-target"/></svg>مناسب دانش‌آموزان کنکوری</span>
+        <div class="pricing-trust">
+          <div class="pt-item">
+            <span class="zp-brand" title="درگاه پرداخت زرین‌پال" aria-label="زرین‌پال">
+              <span class="zp-mark" aria-hidden="true">Z</span>
+              <span class="zp-name">زرین‌پال</span>
+            </span>
+            <div><b>پرداخت امن</b><span>درگاه معتبر، بدون ذخیره‌ی اطلاعات کارت</span></div>
+          </div>
+          <div class="pt-item">
+            <span class="trust-seal"><svg class="ico"><use href="#i-book"/></svg></span>
+            <div><b>همکاری با مدارس</b><span>برنامه هماهنگ با کلاس و امتحان</span></div>
+          </div>
+          <div class="pt-item">
+            <span class="trust-seal"><svg class="ico"><use href="#i-user"/></svg></span>
+            <div><b>مشاوران تحصیلی</b><span>راهنمایی تخصصی در کنار برنامه</span></div>
+          </div>
+        </div>
+
+        <div class="faq">
+          <h2>سؤالات متداول</h2>
+          <details class="faq-item"><summary>مجله رایگان است؟</summary><p>بله. مطالب مجله را می‌توانی بدون خرید پلن و حتی بدون ثبت‌نام بخوانی.</p></details>
+          <details class="faq-item"><summary>برنامه بر چه اساسی ساخته می‌شود؟</summary><p>بر اساس ریزنمرات، سبک یادگیری و زمان آزادت؛ و هر هفته با عملکرد واقعی‌ات هماهنگ می‌شود.</p></details>
+          <details class="faq-item"><summary>تفاوت دو پلن چیست؟</summary><p>پلن «همراه» برای شروع و ساختن عادت مطالعه است؛ پلن «همراه ویژه» مشاور شخصی و بازبینی برنامه را هم دارد.</p></details>
+          <details class="faq-item"><summary>پرداخت چطور انجام می‌شود؟</summary><p>از طریق درگاه امن زرین‌پال. اطلاعات کارت نزد ما ذخیره نمی‌شود.</p></details>
+          <details class="faq-item"><summary>برای چه پایه‌هایی مناسب است؟</summary><p>فعلاً برای دانش‌آموزان دهم تا دوازدهم در رشته‌های ریاضی، تجربی و انسانی.</p></details>
         </div>
       </div>
     </div>
@@ -588,37 +629,34 @@
   </section>
 </main>
 
-<section class="trust-strip">
-  <div class="wrap">
-    <div class="trust-item">
-      <span class="zp-brand" title="درگاه پرداخت زرین‌پال" aria-label="زرین‌پال">
-        <span class="zp-mark" aria-hidden="true">Z</span>
-        <span class="zp-name">زرین‌پال</span>
-      </span>
-      <div><b>پرداخت امن</b><span>درگاه معتبر، بدون ذخیره‌ی اطلاعات کارت</span></div>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand" style="font-size:1.1rem">
+        <img class="brand-logo" src="assets/img/logo.jpg" alt="لوگوی کنکور شو" style="width:34px;height:34px;border-radius:9px" />
+        <span>کنکور شو</span>
+      </div>
+      <p>برنامهٔ هفتگی بر اساس ریزنمرات و سبک یادگیری؛ برای دانش‌آموزان کنکوری.</p>
     </div>
-    <div class="trust-item">
-      <span class="trust-seal"><svg class="ico"><use href="#i-book"/></svg></span>
-      <div><b>همکاری با مدارس</b><span>برنامه هماهنگ با کلاس و امتحان</span></div>
+    <div class="footer-col">
+      <b>دسترسی سریع</b>
+      <button data-view="home">خانه</button>
+      <button data-view="wizard">سنجش</button>
+      <button data-view="magazine">مجله</button>
+      <button data-view="testimonials">نظرات</button>
+      <button data-view="pricing">اشتراک</button>
     </div>
-    <div class="trust-item">
-      <span class="trust-seal"><svg class="ico"><use href="#i-user"/></svg></span>
-      <div><b>مشاوران تحصیلی</b><span>۶ سال تجربهٔ مشاوره در کنار برنامه</span></div>
+    <div class="footer-col">
+      <b>ارتباط</b>
+      <a href="tel:09035272709"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>مشاوره: ۰۹۰۳۵۲۷۲۷۰۹</a>
+      <a href="https://t.me/konkorshoo" target="_blank" rel="noopener"><svg class="ico" style="width:16px;height:16px"><use href="#i-send"/></svg>کانال تلگرام</a>
     </div>
   </div>
-</section>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="brand" style="font-size:1rem">
-      <img class="brand-logo" src="assets/img/logo.jpg" alt="لوگوی کنکور شو" style="width:32px;height:32px;border-radius:9px" />
-      <span>کنکور شو</span>
+  <div class="footer-bottom">
+    <div class="wrap">
+      <span>© کنکور شو</span>
+      <span>با برنامه‌ریزی هوشمند موفق شو</span>
     </div>
-    <div class="footer-links">
-      <a href="tel:09035272709"><svg class="ico" style="width:17px;height:17px"><use href="#i-phone"/></svg>مشاوره: ۰۹۰۳۵۲۷۲۷۰۹</a>
-      <a href="https://t.me/konkorshoo" target="_blank" rel="noopener"><svg class="ico" style="width:17px;height:17px"><use href="#i-send"/></svg>کانال تلگرام</a>
-    </div>
-    <span>با برنامه‌ریزی هوشمند موفق شو</span>
   </div>
 </footer>
 
