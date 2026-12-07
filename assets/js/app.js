@@ -53,7 +53,7 @@
   window.toast = toast;
 
   /* ---------- Views ---------- */
-  var VIEWS = ["home", "wizard", "result", "dashboard", "pricing"];
+  var VIEWS = ["home", "wizard", "result", "dashboard", "magazine", "pricing"];
   function showView(name) {
     if (VIEWS.indexOf(name) < 0) name = "home";
     $$(".view").forEach(function (v) {
@@ -69,6 +69,10 @@
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-view]");
     if (t) showView(t.dataset.view);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-article]")) toast("نسخهٔ کامل مقاله به‌زودی منتشر می‌شود.", "info");
   });
 
   /* ---------- Countdown ---------- */
