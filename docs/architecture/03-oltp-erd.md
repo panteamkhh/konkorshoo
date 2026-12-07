@@ -1,5 +1,7 @@
 # ۵) ERD دیتابیس عملیاتی (OLTP)
 
+> ⚠️ موجودیت‌های مخصوص **دانشجو** (institutions, academic_programs, course_offerings, enrollments, assignments, term_summaries) در `08-university-inclusion.md` تعریف شده‌اند.
+
 > این طراحی، اسکیمای پیاده‌شده‌ی فعلی (`users`, `student_profiles`, `grades`, `study_plans`, `subscriptions`, `payments`, `telegram_accounts`, `notifications`, `audit_logs`) را **بسط** می‌دهد و نام‌ها را سازگار نگه می‌دارد. برای خوانایی، فقط کلیدها و فیلدهای کلیدی هر موجودیت نمایش داده شده؛ ستون‌های کامل در «Data Dictionary» (فایل ۰۴).
 
 ## ۵.۱ ERD-1: هویت، دسترسی و خانواده

@@ -1,5 +1,7 @@
 # ۶) فهرست جداول + ۷) Data Dictionary + ۸) روابط و Constraints
 
+> ⚠️ جداول مخصوص **دانشجو** (واحد/ترم/ارائه درس/تکلیف/کارنامه‌ی ترم) در `08-university-inclusion.md` آمده‌اند و به همین Data Dictionary افزوده می‌شوند.
+
 ## 6.0 قراردادها (Naming / PK / Audit)
 
 - **نام جدول:** جمع و `snake_case` (مثلاً `student_scores`). **نام ستون:** `snake_case`.
