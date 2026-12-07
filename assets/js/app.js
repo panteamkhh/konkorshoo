@@ -3,11 +3,8 @@
 
   var S = {
     name: "",
-    learner: "school",
     grade: "10",
     major: "riazi",
-    field: "",
-    year: "کارشناسی — سال اول",
     goal: "پزشکی",
     hours: "۴ تا ۵ ساعت",
     grades: {},
@@ -22,7 +19,6 @@
     riazi: ["حسابان", "هندسه", "آمار", "فیزیک", "شیمی", "ادبیات", "عربی", "زبان"],
     tajrobi: ["ریاضی", "زیست", "فیزیک", "شیمی", "زمین‌شناسی", "ادبیات", "عربی", "زبان"],
     ensani: ["ریاضی", "اقتصاد", "جامعه‌شناسی", "فلسفه", "منطق", "ادبیات", "عربی", "زبان"],
-    uni: ["ریاضی عمومی", "آمار", "زبان تخصصی", "درس تخصصی یک", "درس تخصصی دو", "درس عمومی"],
   };
   var DEFAULTS = [15, 11, 16, 17, 12, 18, 13, 15];
 
@@ -75,18 +71,6 @@
     if (t) showView(t.dataset.view);
   });
 
-  /* ---------- Learner toggle ---------- */
-  var learnerBtns = $$("[data-learn]");
-  function setLearner(kind) {
-    S.learner = kind;
-    learnerBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.learn === kind); });
-    $$("[data-show]").forEach(function (el) {
-      el.classList.toggle("hidden", el.dataset.show !== kind);
-    });
-    buildGrades();
-  }
-  learnerBtns.forEach(function (b) { b.addEventListener("click", function () { setLearner(b.dataset.learn); }); });
-
   /* ---------- Countdown ---------- */
   function targetDate() {
     var now = new Date();
@@ -108,7 +92,7 @@
 
   /* ---------- Grades ---------- */
   function subjectsFor() {
-    return S.learner === "university" ? SUBS.uni : SUBS[S.major] || SUBS.riazi;
+    return SUBS[S.major] || SUBS.riazi;
   }
   function seedGrades() {
     var list = subjectsFor();
@@ -162,16 +146,10 @@
   function collectStep() {
     if (step === 1) {
       S.name = ($("#f-name").value || "").trim() || "دانش‌آموز";
-      if (S.learner === "school") {
-        S.grade = $("#f-grade").value;
-        var newMajor = $("#f-major").value;
-        if (newMajor !== S.major) { S.major = newMajor; S.grades = {}; buildGrades(); }
-        S.goal = $("#f-goal-school").value;
-      } else {
-        S.field = ($("#f-field").value || "").trim() || "دانشجوی دانشگاه";
-        S.year = $("#f-year").value;
-        S.goal = $("#f-goal-uni").value;
-      }
+      S.grade = $("#f-grade").value;
+      var newMajor = $("#f-major").value;
+      if (newMajor !== S.major) { S.major = newMajor; S.grades = {}; buildGrades(); }
+      S.goal = $("#f-goal-school").value;
       S.hours = $("#f-hours").value;
     } else if (step === 5) {
       S.classes = $("#f-classes").value;
@@ -310,9 +288,7 @@
     buildPlanTable(r);
     buildGoals(r);
 
-    var who = S.learner === "school"
-      ? S.name + " — پایه " + ({ "10": "دهم", "11": "یازدهم", "12": "دوازدهم" }[S.grade] || "")
-      : S.name + " — " + S.year;
+    var who = S.name + " — پایه " + ({ "10": "دهم", "11": "یازدهم", "12": "دوازدهم" }[S.grade] || "");
     var dn = document.getElementById("dashName");
     if (dn) dn.textContent = who;
   }
