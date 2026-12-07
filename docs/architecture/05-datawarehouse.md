@@ -1,7 +1,5 @@
 # ۹) Data Warehouse + ۱۰) Star Schema + ۱۱) Grainها + ۱۲) Dimensionها + ۱۳) ETL/ELT + ۱۴) Metrics
 
-> ⚠️ Fact/Dimension مخصوص **دانشجو** (Fact_Enrollment_Credit, Fact_Assignment, Fact_Term_Summary و ابعاد degree/program/institution) در `08-university-inclusion.md` تعریف شده‌اند.
-
 ## 9. معماری Data Warehouse
 
 - **جدا از OLTP**: OLTP برای ثبت سریع روزمره؛ OLAP برای تحلیل سنگین. تحلیل هرگز روی مسیر درخواست کاربر اجرا نمی‌شود.

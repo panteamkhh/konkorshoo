@@ -45,7 +45,6 @@
 | | `POST /payments/request`, `GET /payments/callback` | student/ gateway | زرین‌پال |
 | Telegram | `GET /telegram/link`, `GET /me/telegram` | student | لینک/وضعیت |
 | | `POST /telegram/webhook` | secret | وبهوک ربات |
-| Family | `GET /parent/children`, `GET /parent/children/:id/report` | parent (با مجوز) | گزارش دامنه‌دار |
 | Counselor | `GET /counselor/students`, `POST /counselor/notes` | counselor | مدیریت/یادداشت |
 | Admin | `GET /admin/stats`, `/admin/users`, `/admin/payments`, `/admin/subscriptions` | admin/support | پنل |
 | | `PATCH /admin/subscriptions/:id` (آدیت) , `/admin/plans`, `/admin/audit-logs`, `/admin/notifications` | admin | مدیریت |

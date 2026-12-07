@@ -1,7 +1,5 @@
 # ۶) فهرست جداول + ۷) Data Dictionary + ۸) روابط و Constraints
 
-> ⚠️ جداول مخصوص **دانشجو** (واحد/ترم/ارائه درس/تکلیف/کارنامه‌ی ترم) در `08-university-inclusion.md` آمده‌اند و به همین Data Dictionary افزوده می‌شوند.
-
 ## 6.0 قراردادها (Naming / PK / Audit)
 
 - **نام جدول:** جمع و `snake_case` (مثلاً `student_scores`). **نام ستون:** `snake_case`.
@@ -22,12 +20,10 @@
 | `user_sessions` | نشست‌ها/توکن‌های فعال و ابطال | 🟢 |
 | `roles` / `permissions` / `role_permissions` / `user_roles` | RBAC کامل | 🟡 (MVP: enum روی `users.role`) |
 | `student_profiles` | پروفایل دانش‌آموز | 🟢 |
-| `parent_profiles` | پروفایل والد | 🟢 |
 | `counselor_profiles` | پروفایل مشاور | 🟡 |
 | `schools` / `school_memberships` | مدرسه و عضویت | 🟡 |
-| `student_parent_relationships` | نسبت والد↔دانش‌آموز + وضعیت تأیید | 🟢 |
-| `student_consents` | رضایت‌نامه‌ها و دامنه | 🟢 |
-| `access_permissions` | مجوز دسترسی دامنه‌دار (والد/مدرسه/مشاور) | 🟢 |
+| `student_consents` | مجوزها و دامنه (مشاور/مدرسه) | 🟢 |
+| `access_permissions` | مجوز دسترسی دامنه‌دار (مدرسه/مشاور) | 🟢 |
 
 ### B. Academic Structure
 | جدول | کاربرد | Tag |
@@ -105,12 +101,11 @@
 | `performance_metrics` | KPI دوره‌ای | 🟡 |
 | `student_progress_snapshots` / `subject_progress_snapshots` | Snapshot تحلیلی | 🟡 |
 
-### I. Family & Counseling
+### I. Counseling
 | جدول | کاربرد | Tag |
 |---|---|---|
 | `counseling_sessions` | جلسه‌ی مشاوره | 🟡 |
 | `counselor_notes` | یادداشت مشاور | 🟡 |
-| `family_reports` | گزارش برای خانواده | 🟡 |
 
 ### J. Subscription & System
 | جدول | کاربرد | Tag |
@@ -135,7 +130,7 @@
 |---|---|---|---|---|
 | id | uuid | PK | no | شناسه |
 | phone | text | UK | no | E.164 مثل `+98912...` |
-| role | user_role enum | | no | `student/parent/…/admin` (MVP) |
+| role | user_role enum | | no | `student/counselor/teacher/school_manager/admin` (MVP) |
 | status | user_status enum | | no | `active/blocked` |
 | last_login_at | timestamptz | | yes | آخرین ورود |
 | deleted_at | timestamptz | | yes | حذف نرم |
@@ -158,22 +153,21 @@
 | id | uuid | PK | no | |
 | user_id | uuid | FK→users UK | no | ۱:۱ |
 | full_name | text | | yes | |
-| kind | student_kind enum | | no | `school/university` |
-| birth_year | integer | | yes | برای سن/رضایت والد |
+| kind | student_kind enum | | no | `school` (فقط دانش‌آموز) |
+| birth_year | integer | | yes | برای سن/رضایت قانونی |
 | gender | gender_kind | | no | default `unspecified` |
 | theme | text | | no | default `orange` |
 | guardian_consent_at | timestamptz | | yes | لازم برای زیر ۱۸ |
 | deleted_at | timestamptz | | yes | |
 
-### 7.4 parent_profiles / counselor_profiles
+### 7.4 counselor_profiles
 | ستون | نوع | کلید | null | توضیح |
 |---|---|---|---|---|
 | id | uuid | PK | no | |
 | user_id | uuid | FK→users UK | no | |
 | full_name | text | | yes | |
-| relation | text | | yes | پدر/مادر/سرپرست (والد) |
-| specialty | text | | yes | (مشاور) |
-| license_no | text | | yes | (مشاور، اختیاری) |
+| specialty | text | | yes | تخصص |
+| license_no | text | | yes | شماره پروانه (اختیاری) |
 
 ### 7.5 schools / school_memberships
 | ستون | نوع | کلید | null | توضیح |
@@ -187,22 +181,12 @@
 | school_memberships.role | text | | no | manager/vice/teacher |
 | unique | (school_id,user_id) | UK | no | |
 
-### 7.6 student_parent_relationships
-| ستون | نوع | کلید | null | توضیح |
-|---|---|---|---|---|
-| id | uuid | PK | no | |
-| student_id | uuid | FK→student_profiles | no | |
-| parent_id | uuid | FK→parent_profiles | no | |
-| status | text | | no | pending/approved/rejected |
-| unique | (student_id,parent_id) | UK | no | |
-| approved_at | timestamptz | | yes | |
-
 ### 7.7 student_consents
 | ستون | نوع | کلید | null | توضیح |
 |---|---|---|---|---|
 | id | uuid | PK | no | |
 | student_id | uuid | FK | no | |
-| grantee_user_id | uuid | FK→users | no | والد/مشاور/مدرسه |
+| grantee_user_id | uuid | FK→users | no | مشاور/مدرسه |
 | scope | jsonb | | no | دامنه (مثلاً گزارش هفتگی، بدون نمره خام) |
 | granted_at / expires_at | timestamptz | | yes | |
 | revoked_at | timestamptz | | yes | |
@@ -221,7 +205,7 @@
 |---|---|---|---|---|
 | id | uuid | PK | no | |
 | name | text | UK(با domain,field) | no | |
-| domain | student_kind | | no | school/university |
+| domain | student_kind | | no | school |
 | field | text | | yes | رشته |
 
 ### 7.10 student_academic_profiles
@@ -455,7 +439,7 @@
 - `student_profiles.user_id` ({۱:۱})
 - `student_scores(student_id,subject_id,term)`
 - `student_subject_profiles(student_id,subject_id)`
-- `teacher/student relationships(student_id,parent_id)` و `(school_id,user_id)`
+- `school_memberships(school_id,user_id)`
 - `plans(student_id,week_start)`، `plan_days(plan_id,day_of_week)`
 - `daily_progress(student_id,day)`، `weekly_reports(student_id,week_start)`
 - `payments.authority`، `payments.idempotency_key`
@@ -477,7 +461,7 @@
 - Idempotency برای پرداخت (`payments.idempotency_key`, `authority`).
 
 ### 8.6 Retention / Privacy / Backup
-- **رضایت والد** برای زیر ۱۸ سال اجباری (`guardian_consent_at`, `student_consents`).
+- **رضایت/مجوز**: برای زیر ۱۸ `guardian_consent_at`؛ دسترسی مشاور/مدرسه با `student_consents`.
 - حذف حساب: ناشناس‌سازی PII + نگه‌داشت تجمیع مالی طبق سیاست.
 - نگه‌داشت آدیت‌لاگ: حداقل ۱ سال (قابل تنظیم در `system_settings`).
 - بکاپ: `pg_dump` روزانه + نگه‌داشت ۳۰ روزه در MVP؛ تست Restore فصلی.

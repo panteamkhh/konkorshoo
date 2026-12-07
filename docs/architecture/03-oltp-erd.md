@@ -1,10 +1,8 @@
 # ۵) ERD دیتابیس عملیاتی (OLTP)
 
-> ⚠️ موجودیت‌های مخصوص **دانشجو** (institutions, academic_programs, course_offerings, enrollments, assignments, term_summaries) در `08-university-inclusion.md` تعریف شده‌اند.
-
 > این طراحی، اسکیمای پیاده‌شده‌ی فعلی (`users`, `student_profiles`, `grades`, `study_plans`, `subscriptions`, `payments`, `telegram_accounts`, `notifications`, `audit_logs`) را **بسط** می‌دهد و نام‌ها را سازگار نگه می‌دارد. برای خوانایی، فقط کلیدها و فیلدهای کلیدی هر موجودیت نمایش داده شده؛ ستون‌های کامل در «Data Dictionary» (فایل ۰۴).
 
-## ۵.۱ ERD-1: هویت، دسترسی و خانواده
+## ۵.۱ ERD-1: هویت و دسترسی
 
 ```mermaid
 erDiagram
@@ -14,12 +12,9 @@ erDiagram
   PERMISSIONS ||--o{ ROLE_PERMISSIONS : "در"
   USERS ||--o{ USER_SESSIONS : "نشست"
   USERS ||--o| STUDENT_PROFILES : "۱:۱"
-  USERS ||--o| PARENT_PROFILES : "۱:۱"
   USERS ||--o| COUNSELOR_PROFILES : "۱:۱"
   SCHOOLS ||--o{ SCHOOL_MEMBERSHIPS : "دارد"
   USERS ||--o{ SCHOOL_MEMBERSHIPS : "عضو"
-  STUDENT_PROFILES ||--o{ STUDENT_PARENT_RELATIONSHIPS : "فرزند"
-  PARENT_PROFILES ||--o{ STUDENT_PARENT_RELATIONSHIPS : "والد"
   STUDENT_PROFILES ||--o{ STUDENT_CONSENTS : "رضایت"
   STUDENT_PROFILES ||--o{ ACCESS_PERMISSIONS : "مجوز"
 
@@ -36,12 +31,6 @@ erDiagram
     text kind
     int birth_year
     text theme
-  }
-  STUDENT_PARENT_RELATIONSHIPS {
-    uuid id PK
-    uuid student_id FK
-    uuid parent_id FK
-    text status
   }
   ACCESS_PERMISSIONS {
     uuid id PK
@@ -172,7 +161,6 @@ erDiagram
   STUDENT_PROFILES ||--o{ COUNSELING_SESSIONS : "جلسه مشاوره"
   COUNSELOR_PROFILES ||--o{ COUNSELING_SESSIONS : "مشاور"
   COUNSELING_SESSIONS ||--o{ COUNSELOR_NOTES : "یادداشت"
-  STUDENT_PROFILES ||--o{ FAMILY_REPORTS : "گزارش خانواده"
 
   SUBSCRIPTION_PLANS ||--o{ SUBSCRIPTIONS : "فروش"
   STUDENT_PROFILES ||--o{ SUBSCRIPTIONS : "دارد"
