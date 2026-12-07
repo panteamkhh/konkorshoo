@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="تست‌زنی مؤثر">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1fb"/><stop offset="1" stop-color="#fdf2e8"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="110" cy="90" r="80" fill="#1e2a4a" opacity="0.06"/>
+  <circle cx="560" cy="280" r="90" fill="#e8712b" opacity="0.10"/>
+  <rect x="180" y="58" width="240" height="250" rx="18" fill="#fff" stroke="#e7e9f2"/>
+  <g fill="#d6daeb"><rect x="206" y="92" width="150" height="10" rx="5"/><rect x="206" y="118" width="120" height="10" rx="5"/></g>
+  <g fill="#eef1fb"><rect x="206" y="150" width="180" height="34" rx="9"/><rect x="206" y="196" width="180" height="34" rx="9"/><rect x="206" y="242" width="180" height="34" rx="9"/></g>
+  <g stroke-linecap="round" stroke-width="4" fill="none">
+    <circle cx="360" cy="167" r="11" stroke="#2fa37c"/><path d="M355 167l4 4 7-8" stroke="#2fa37c"/>
+    <circle cx="360" cy="213" r="11" stroke="#d9534f"/><path d="M356 209l8 8M364 209l-8 8" stroke="#d9534f"/>
+  </g>
+  <g transform="translate(392 214)">
+    <circle cx="0" cy="0" r="34" fill="#fff" stroke="#e8712b" stroke-width="5" opacity="0.95"/>
+    <line x1="24" y1="24" x2="48" y2="48" stroke="#e8712b" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

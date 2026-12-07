@@ -446,3 +446,9 @@ textarea { resize: vertical; min-height: 88px; }
 .mag-card p { margin:0; }
 .mag-meta { font-size:.76rem; color:var(--muted); margin-top:auto; display:inline-flex; align-items:center; gap:6px; }
 .mag-meta::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--orange); display:inline-block; }
+
+/* ---------- Magazine covers & steps ---------- */
+.mag-cover { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; border:1px solid var(--line); background:var(--surface-2); display:block; }
+.mag-steps { list-style:none; margin:2px 0 0; padding:0; display:grid; gap:7px; }
+.mag-steps li { position:relative; padding-right:22px; font-size:.82rem; color:var(--ink-soft); line-height:1.6; }
+.mag-steps li::before { content:""; position:absolute; right:0; top:.42em; width:12px; height:12px; border-radius:50%; background:var(--ok-soft); border:2px solid var(--ok); }
