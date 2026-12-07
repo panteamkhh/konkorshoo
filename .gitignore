@@ -23,3 +23,18 @@ Thumbs.db
 dist/
 build/
 *.log
+
+# --- Internal files NOT published to the public demo repo (kept locally) ---
+/backend/
+/docs/
+/supabase/
+/shared/
+/demos/
+/skills/
+/package.json
+/package-lock.json
+/.env.example
+/.dockerignore
+/Caddyfile
+/docker-compose.yml
+/photo_2026-12-06_19-12-26.jpg
