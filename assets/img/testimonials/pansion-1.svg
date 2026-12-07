@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="فضای پانسیون مطالعه">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fdf6"/><stop offset="1" stop-color="#eef1fb"/></linearGradient></defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="100" cy="90" r="90" fill="#2fa37c" opacity="0.10"/>
+  <circle cx="560" cy="400" r="90" fill="#e8712b" opacity="0.10"/>
+  <rect x="90" y="110" width="120" height="150" rx="12" fill="#fff" stroke="#e7e9f2"/>
+  <g stroke="#cfd6ea" stroke-width="4"><line x1="150" y1="110" x2="150" y2="260"/><line x1="90" y1="185" x2="210" y2="185"/></g>
+  <g fill="#1e2a4a">
+    <rect x="250" y="250" width="140" height="16" rx="6" opacity="0.8"/>
+    <rect x="430" y="250" width="140" height="16" rx="6" opacity="0.8"/>
+  </g>
+  <g fill="#e8712b"><rect x="280" y="220" width="18" height="30" rx="4"/><rect x="460" y="220" width="18" height="30" rx="4"/></g>
+  <g fill="#fff" stroke="#e7e9f2"><rect x="300" y="300" width="90" height="120" rx="10" stroke-width="2"/><rect x="480" y="300" width="90" height="120" rx="10" stroke-width="2"/></g>
+  <g fill="#c7cfe6"><rect x="316" y="320" width="58" height="8" rx="4"/><rect x="316" y="338" width="58" height="8" rx="4"/><rect x="496" y="320" width="58" height="8" rx="4"/><rect x="496" y="338" width="58" height="8" rx="4"/></g>
+</svg>

@@ -53,7 +53,7 @@
   window.toast = toast;
 
   /* ---------- Views ---------- */
-  var VIEWS = ["home", "wizard", "result", "dashboard", "magazine", "pricing"];
+  var VIEWS = ["home", "wizard", "result", "dashboard", "magazine", "testimonials", "pricing"];
   function showView(name) {
     if (VIEWS.indexOf(name) < 0) name = "home";
     $$(".view").forEach(function (v) {
@@ -73,6 +73,21 @@
 
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-article]")) toast("نسخهٔ کامل مقاله به‌زودی منتشر می‌شود.", "info");
+  });
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".voice-play");
+    if (!btn) return;
+    var card = btn.closest(".voice-card");
+    var src = card && card.dataset.audio;
+    if (!src) { toast("این فایل صوتی به‌زودی اضافه می‌شود.", "info"); return; }
+    var audio = new Audio(src);
+    audio.play().then(function () {
+      btn.classList.add("playing");
+      audio.onended = function () { btn.classList.remove("playing"); };
+    }).catch(function () {
+      toast("این فایل صوتی به‌زودی اضافه می‌شود.", "info");
+    });
   });
 
   /* ---------- Countdown ---------- */
@@ -203,13 +218,13 @@
     var cat, desc, ico;
     if (a === "a" || (d === "a" && a !== "c")) {
       cat = "برنامه‌سازِ منظم"; ico = "i-bookmark";
-      desc = "تو برنامه‌محور و هدف‌گرایی. کافی است نقاط ضعف را تقویت کنیم و روند هفتگی را پایدار نگه داریم.";
+      desc = "تو برنامه‌محور و هدف‌گرایی؛ کافی است نقطه‌های نیازمند توجه را تقویت کنیم و روند هفتگی را پایدار نگه داریم.";
     } else if (b === "b") {
       cat = "رقابتیِ پرانرژی"; ico = "i-spark";
-      desc = "انرژی و رقابت‌پذیری بالایی داری. برنامه با چالش‌های روزانه و هدف‌های قابل اندازه‌گیری طراحی می‌شود.";
+      desc = "انرژی و رقابت‌پذیری بالایی داری؛ برنامه با چالش‌های روزانه و هدف‌های قابل اندازه‌گیری جلو می‌رود.";
     } else if (c === "a") {
-      cat = "نیازمند شروعِ آسان"; ico = "i-play";
-      desc = "مشکل اصلی، شروع کردن است. برنامه با بلوک‌های کوتاه و شروع سبک طراحی می‌شود تا راحت وارد جریان شوی.";
+      cat = "قدم‌های کوچک"; ico = "i-play";
+      desc = "شروع کردن سخت است؛ برنامه با بلوک‌های کوتاه و شروع سبک چیده می‌شود تا راحت وارد جریان شوی.";
     } else {
       cat = "کاوشگرِ در مسیر"; ico = "i-target";
       desc = "اول هدف‌ها را شفاف می‌کنیم، بعد با برنامه‌ای انعطاف‌پذیر و قابل تنظیم پیش می‌رویم.";
@@ -327,7 +342,7 @@
       icon.style.width = "15px"; icon.style.height = "15px";
       icon.innerHTML = '<use href="#' + (x.type === "play" ? "i-play" : "i-download") + '"/>';
       btn.appendChild(icon);
-      btn.addEventListener("click", function () { toast("در نسخهٔ واقعی این بخش باز می‌شود.", "info"); });
+      btn.addEventListener("click", function () { toast("این بخش در نسخهٔ نهایی فعال می‌شود.", "info"); });
 
       row.appendChild(main); row.appendChild(btn);
       box.appendChild(row);
@@ -397,11 +412,11 @@
   /* ---------- Checkout ---------- */
   function startCheckout(planCode, btn) {
     if (!window.db) {
-      toast("این بخش پس از اتصال به بک‌اند فعال می‌شود (حالت دمو).", "info");
+      toast("این بخش در نسخهٔ نهایی فعال می‌شود (نمایشی).", "info");
       return;
     }
     window.db.auth.getUser().then(function (res) {
-      if (!res.data || !res.data.user) { toast("برای خرید ابتدا وارد حساب کاربری شوید.", "error"); return; }
+      if (!res.data || !res.data.user) { toast("برای خرید، ابتدا وارد شوید.", "error"); return; }
       var original = btn.innerHTML;
       btn.disabled = true;
       btn.textContent = "در حال انتقال…";

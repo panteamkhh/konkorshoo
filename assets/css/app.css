@@ -459,3 +459,20 @@ textarea { resize: vertical; min-height: 88px; }
 .mag-cta { margin-top:auto; display:inline-flex; align-items:center; gap:7px; color:var(--orange-ink); font-weight:800; font-size:.85rem; transition:gap .15s; }
 .mag-cta .ico { color:var(--orange); }
 .mag-card:hover .mag-cta { gap:11px; }
+
+/* ---------- Testimonials / media ---------- */
+.media-card { margin:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm); }
+.media-img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--surface-2); }
+.media-card figcaption { padding:12px 16px; font-size:.86rem; font-weight:600; color:var(--navy); }
+.voice-card { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); padding:16px; box-shadow:var(--shadow-sm); }
+.voice-play { width:44px; height:44px; border-radius:50%; flex:none; border:none; cursor:pointer; display:grid; place-items:center; background:var(--orange); color:#fff; box-shadow:0 6px 16px rgba(232,113,43,.30); transition:transform .15s, background .15s; }
+.voice-play:hover { transform:scale(1.05); }
+.voice-play .ico { width:20px; height:20px; }
+.voice-play.playing { background:var(--navy); }
+.voice-info { display:flex; flex-direction:column; gap:3px; min-width:0; }
+.voice-info b { font-size:.9rem; color:var(--navy); }
+.voice-info span { font-size:.78rem; color:var(--muted); }
+.voice-wave { display:flex; align-items:flex-end; gap:3px; height:16px; margin-top:4px; }
+.voice-wave i { width:3px; background:var(--orange); opacity:.6; border-radius:2px; height:6px; }
+.voice-wave i:nth-child(2){height:12px} .voice-wave i:nth-child(3){height:9px} .voice-wave i:nth-child(4){height:15px} .voice-wave i:nth-child(5){height:8px} .voice-wave i:nth-child(6){height:13px} .voice-wave i:nth-child(7){height:7px} .voice-wave i:nth-child(8){height:11px}
+.voice-time { margin-inline-start:auto; font-size:.78rem; color:var(--muted); font-weight:700; flex:none; }
