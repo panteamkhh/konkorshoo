@@ -432,3 +432,8 @@ textarea { resize: vertical; min-height: 88px; }
 .zp-badge b { font-size:.9rem; }
 .zp-badge .ico { color:var(--ok); }
 @media (max-width:700px){ .trust-strip .wrap { justify-content:flex-start; } .trust-item{ width:46%; } }
+
+/* ZarinPal brand badge */
+.zp-brand { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line-2); border-radius:11px; padding:7px 12px 7px 8px; box-shadow:var(--shadow-sm); flex:none; }
+.zp-mark { width:30px; height:30px; border-radius:8px; display:grid; place-items:center; background:linear-gradient(135deg,#f7c948,#e8a91c); color:#3a2a00; font-weight:900; font-size:1rem; }
+.zp-name { font-weight:800; font-size:.92rem; color:var(--navy); }
