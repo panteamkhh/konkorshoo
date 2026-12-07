@@ -409,7 +409,7 @@ textarea { resize: vertical; min-height: 88px; }
 
 /* ---------- Brand logo ---------- */
 .brand-logo {
-  width: 40px; height: 40px; border-radius: 12px;
+  width: 48px; height: 48px; border-radius: 13px;
   object-fit: cover; border: 1px solid var(--line);
   flex: none; background: #fff;
 }
@@ -510,3 +510,8 @@ textarea { resize: vertical; min-height: 88px; }
 .footer-bottom .wrap { color:var(--muted); font-size:.8rem; }
 
 @media (max-width:760px){ .pricing-trust { grid-template-columns:1fr; } .about { grid-template-columns:1fr; } .site-footer .footer-grid { grid-template-columns:1fr 1fr; } }
+
+/* Footer intro + badges */
+.footer-badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.site-footer .footer-grid { grid-template-columns:1.6fr 1fr 1fr; }
+@media (max-width:760px){ .site-footer .footer-grid { grid-template-columns:1fr; } }
