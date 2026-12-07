@@ -452,3 +452,10 @@ textarea { resize: vertical; min-height: 88px; }
 .mag-steps { list-style:none; margin:2px 0 0; padding:0; display:grid; gap:7px; }
 .mag-steps li { position:relative; padding-right:22px; font-size:.82rem; color:var(--ink-soft); line-height:1.6; }
 .mag-steps li::before { content:""; position:absolute; right:0; top:.42em; width:12px; height:12px; border-radius:50%; background:var(--ok-soft); border:2px solid var(--ok); }
+
+/* Magazine cards as links */
+.mag-card { text-decoration:none; color:inherit; }
+.mag-card .mag-meta { margin-top:0; }
+.mag-cta { margin-top:auto; display:inline-flex; align-items:center; gap:7px; color:var(--orange-ink); font-weight:800; font-size:.85rem; transition:gap .15s; }
+.mag-cta .ico { color:var(--orange); }
+.mag-card:hover .mag-cta { gap:11px; }
